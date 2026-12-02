@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nadhif Hirba — Brand Designer & Builder, Jakarta</title>
 <meta name="description" content="NHADesign — brand identity, AI products, and design engineering from Jakarta. I design physical brands and ship digital ones.">
+<link rel="canonical" href="https://nhadesign.vercel.app/">
 <meta name="author" content="Nadhif Hirba">
 <meta name="robots" content="index, follow">
 
@@ -52,7 +53,7 @@
   --surface:#111;
   --border:#1c1c1c;
   --text:#f5f2ed;
-  --dim:#555;       /* decorative only — not for readable text */
+  --dim:#8a8a8a;    /* readable secondary text and controls */
   --dim2:#888;      /* 4.9:1 on #0a0a0a — meets WCAG AA */
   --accent:#e84c30;
   --gutter:52px;
@@ -61,6 +62,7 @@
 }
 html{background:var(--bg);color:var(--text);overflow-x:hidden}
 body{overflow-x:hidden;cursor:none}
+section,article{scroll-margin-top:64px}
 
 /* ─── Reduced-motion: disable all animations ─── */
 @media(prefers-reduced-motion:reduce){
@@ -142,8 +144,8 @@ body{overflow-x:hidden;cursor:none}
 .bent-tag-cell{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;padding-top:3px}
 .bent-tag{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.14em;text-transform:uppercase}
 /* expand */
-.bent-expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1);overflow:hidden}
-.bent.open .bent-expand{grid-template-rows:1fr}
+.bent-expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1), visibility 0s linear .38s;overflow:hidden;visibility:hidden}
+.bent.open .bent-expand{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1), visibility 0s}
 .bent-expand-inner{min-height:0}
 .bent-expand-body{padding:0 var(--gutter) 28px calc(var(--gutter) + 52px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
 .bent-expand-text{font-family:var(--sans);font-size:13px;font-weight:300;color:var(--dim2);line-height:1.65;max-width:600px}
@@ -176,8 +178,8 @@ body{overflow-x:hidden;cursor:none}
 .ment-tag-cell{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;padding-top:3px}
 .ment-tag{font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.14em;text-transform:uppercase}
 /* expand */
-.ment-expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1);overflow:hidden}
-.ment.open .ment-expand{grid-template-rows:1fr}
+.ment-expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1), visibility 0s linear .38s;overflow:hidden;visibility:hidden}
+.ment.open .ment-expand{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1), visibility 0s}
 .ment-expand-inner{min-height:0}
 .ment-expand-body{padding:0 var(--gutter) 28px calc(var(--gutter) + 52px)}
 .ment-expand-text{font-family:var(--sans);font-size:13px;font-weight:300;color:var(--dim2);line-height:1.65;max-width:620px;margin-bottom:14px}
@@ -186,8 +188,8 @@ body{overflow-x:hidden;cursor:none}
 .ment-link:hover,.ment-link:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
 
 /* ─── Work panel (Option B: opens below scroll track) ─── */
-.work-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1);overflow:hidden;border-top:1px solid var(--border)}
-.work-panel.open{grid-template-rows:1fr}
+.work-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1), visibility 0s linear .45s;overflow:hidden;border-top:1px solid var(--border);visibility:hidden}
+.work-panel.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1), visibility 0s}
 .wp-inner{min-height:0;overflow:hidden}
 .wp-content{padding:40px var(--gutter);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .wp-title{font-family:var(--sans);font-size:22px;font-weight:300;color:var(--text);letter-spacing:-.02em;margin-bottom:6px}
@@ -287,6 +289,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
   .clinks{align-items:flex-start}
 }
 </style>
+<noscript><style>.rev{opacity:1!important;transform:none!important}body{cursor:auto!important}</style></noscript>
 </head>
 <body>
 <div id="cur" aria-hidden="true"></div>
@@ -998,7 +1001,13 @@ document.getElementById('modeBtn').addEventListener('click', () => {
 
 // ── GSAP SCROLL ANIMATIONS (runs after defer scripts load) ────────
 document.addEventListener('DOMContentLoaded', () => {
-  if (typeof gsap === 'undefined') return;
+  if (typeof gsap === 'undefined') {
+    // The CDN can be blocked by an adblocker, a proxy, or an offline read.
+    // Never leave the page at opacity 0 just because the animation library is missing.
+    document.querySelectorAll('.rev').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    document.body.style.cursor = 'auto';
+    return;
+  }
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
     document.querySelectorAll('.rev').forEach(el => { el.style.opacity=1; el.style.transform='none'; });
@@ -1078,12 +1087,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.wcard').forEach(c => c.classList.remove('wc-active'));
     activeId = null;
   }
+  function toggle(card) {
+    const id = card.dataset.project;
+    activeId === id ? closePanel() : openPanel(id, card);
+  }
   document.querySelectorAll('.wcard[data-project]').forEach(card => {
     card.addEventListener('pointerdown', e => { pStartX = e.clientX; });
     card.addEventListener('click', function(e) {
       if (Math.abs(e.clientX - pStartX) > 8) return;
-      const id = this.dataset.project;
-      activeId === id ? closePanel() : openPanel(id, this);
+      toggle(this);
+    });
+    // Cards are focusable (tabindex="0"), so Enter and Space must open the same
+    // panel the mouse opens — otherwise all 10 cards are dead to keyboard users.
+    card.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      toggle(card);
     });
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) closePanel(); });
