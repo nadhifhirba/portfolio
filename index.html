@@ -147,6 +147,11 @@ body{overflow-x:hidden;cursor:none}
 .bent-expand-inner{min-height:0}
 .bent-expand-body{padding:0 var(--gutter) 28px calc(var(--gutter) + 52px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
 .bent-expand-text{font-family:var(--sans);font-size:13px;font-weight:300;color:var(--dim2);line-height:1.65;max-width:600px}
+.bent-actions a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.bent-actions a:hover,.bent-actions a:focus-visible{color:var(--accent)}
+.bent-expand-body>.bent-expand-text{grid-column:1;grid-row:1}
+.bent-expand-body>.bent-actions{grid-column:1;grid-row:2}
+.bent-expand-body>.bent-expand-tags{grid-column:2;grid-row:1/span 2}
 .bent-expand-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .bent-expand-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim2);border:1px solid var(--border);padding:3px 7px;text-transform:uppercase}
 /* progress bar */
@@ -516,7 +521,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
       <span class="bent-num">001</span>
       <div class="bent-main">
         <span class="bent-name">KURA</span>
-        <div class="ep-wrap"><div class="ep-track"><div class="ep-fill" data-pct="40"></div></div><span class="ep-label">40%</span></div>
+        <span class="ep-label">Private prototype</span>
       </div>
       <span class="bent-desc">Semantic search over 11,000+ bookmarks. pgvector + Gemini embeddings + MCP server so AI agents can query your second brain directly.</span>
       <div class="bent-tag-cell"><span class="bent-tag">AI Product</span><span class="entry-toggle" aria-hidden="true">+</span></div>
@@ -524,6 +529,11 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     <div class="bent-expand"><div class="bent-expand-inner">
       <div class="bent-expand-body">
         <p class="bent-expand-text">Bookmarks are useless if you can't find them. KURA turns a saved-link archive into a semantic graph — type a concept or vibe, get back exactly what you saved. pgvector + Gemini embeddings. The MCP server means AI agents like Claude can query your knowledge base directly. Currently in private use; utility limited until the full backfill pipeline is complete.</p>
+
+      <div class="bent-actions" style="display:flex;gap:18px;padding-bottom:22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase">
+        <a href="https://bookmark-ai-ten.vercel.app" target="_blank" rel="noopener">Open KURA demo ↗</a>
+        <a href="https://github.com/nadhifhirba/kura" target="_blank" rel="noopener">Source ↗</a>
+      </div>
         <div class="bent-expand-tags">
           <span class="bent-expand-tag">Next.js</span>
           <span class="bent-expand-tag">pgvector</span>
@@ -539,7 +549,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
       <span class="bent-num">002</span>
       <div class="bent-main">
         <span class="bent-name">Wardrobify</span>
-        <div class="ep-wrap"><div class="ep-track"><div class="ep-fill" data-pct="70"></div></div><span class="ep-label">70%</span></div>
+        <span class="ep-label">Prototype · private</span>
       </div>
       <span class="bent-desc">AI wardrobe manager for the Jakarta market. Tinder-style AI onboarding, cost-per-wear tracking, Indonesian occasion modes.</span>
       <div class="bent-tag-cell"><span class="bent-tag">Consumer App</span><span class="entry-toggle" aria-hidden="true">+</span></div>
@@ -562,7 +572,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
       <span class="bent-num">003</span>
       <div class="bent-main">
         <span class="bent-name">Radius</span>
-        <div class="ep-wrap"><div class="ep-track"><div class="ep-fill" data-pct="85"></div></div><span class="ep-label">85%</span></div>
+        <span class="ep-label">Live demo</span>
       </div>
       <span class="bent-desc">Reverse flight search: input origin + budget, see every reachable destination. Vanilla JS and Tailwind.</span>
       <div class="bent-tag-cell"><span class="bent-tag">Live App</span><span class="entry-toggle" aria-hidden="true">+</span></div>
@@ -570,6 +580,11 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     <div class="bent-expand"><div class="bent-expand-inner">
       <div class="bent-expand-body">
         <p class="bent-expand-text">Flips the flight search model: input origin + budget and see every destination you can reach — no destination required. Mad-Libs search UI. Built with vanilla JS and Tailwind.</p>
+
+      <div class="bent-actions" style="display:flex;gap:18px;padding-bottom:22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase">
+        <a href="https://radiusfly.vercel.app" target="_blank" rel="noopener">Open Radius demo ↗</a>
+        <a href="https://github.com/nadhifhirba/radius-flight-app" target="_blank" rel="noopener">Source ↗</a>
+      </div>
         <div class="bent-expand-tags">
           <span class="bent-expand-tag">Vanilla JS</span>
           <span class="bent-expand-tag">Amadeus API</span>
@@ -585,7 +600,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
       <span class="bent-num">004</span>
       <div class="bent-main">
         <span class="bent-name">co.lok.kan</span>
-        <div class="ep-wrap"><div class="ep-track"><div class="ep-fill" data-pct="95"></div></div><span class="ep-label">95%</span></div>
+        <span class="ep-label">Live demo</span>
       </div>
       <span class="bent-desc">Jakarta coworking café finder. Verified WiFi speed, outlet count, and vibe. Live check-ins for real-time status. Named after the Indonesian word for socket.</span>
       <div class="bent-tag-cell"><span class="bent-tag">PWA</span><span class="entry-toggle" aria-hidden="true">+</span></div>
@@ -593,6 +608,11 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     <div class="bent-expand"><div class="bent-expand-inner">
       <div class="bent-expand-body">
         <p class="bent-expand-text">Jakarta café and coworking finder for digital nomads. Verified data on WiFi speed (Mbps), power outlet count, and vibe — unlike Google Maps, everything is screened for remote work suitability. Live check-ins let users confirm "all outlets taken" in real-time. Named after the Indonesian word for socket/plug-in. 95% complete — production-ready, needs final location data population.</p>
+
+      <div class="bent-actions" style="display:flex;gap:18px;padding-bottom:22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase">
+        <a href="https://colokkan.netlify.app" target="_blank" rel="noopener">Open co.lok.kan demo ↗</a>
+        <a href="https://github.com/nadhifhirba/colokkan-app" target="_blank" rel="noopener">Source ↗</a>
+      </div>
         <div class="bent-expand-tags">
           <span class="bent-expand-tag">Vanilla JS</span>
           <span class="bent-expand-tag">Supabase</span>
@@ -607,19 +627,45 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     <div class="bent-row">
       <span class="bent-num">005</span>
       <div class="bent-main">
-        <span class="bent-name">52-Week Challenge</span>
-        <div class="ep-wrap"><div class="ep-track"><div class="ep-fill" data-pct="23"></div></div><span class="ep-label">12 / 52</span></div>
+        <span class="bent-name">CLI Quote Museum</span>
+        <span class="ep-label">Live demo</span>
       </div>
-      <span class="bent-desc">One Indonesia-focused app every week for a year. Real tools, real pain points. 12 built, 0 shipped.</span>
+      <span class="bent-desc">A small museum of memorable lines from CLI coding sessions. React, Vite, and an MCP capture tool.</span>
+      <div class="bent-tag-cell"><span class="bent-tag">Live Tool</span><span class="entry-toggle" aria-hidden="true">+</span></div>
+    </div>
+    <div class="bent-expand"><div class="bent-expand-inner">
+      <div class="bent-expand-body">
+        <p class="bent-expand-text">Where dead conversations become immortal. Captures witty lines and errors from coding sessions, then turns them into a browsable collection. Built with React, Vite, and an MCP server.</p>
+        <div class="bent-actions" style="display:flex;gap:18px;padding-bottom:22px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase">
+          <a href="https://cli-museum.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a>
+          <a href="https://github.com/nadhifhirba/cli-museum" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="bent-expand-tags">
+          <span class="bent-expand-tag">React</span>
+          <span class="bent-expand-tag">Vite</span>
+          <span class="bent-expand-tag">MCP</span>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="bent rev" tabindex="0" role="button" aria-expanded="false">
+    <div class="bent-row">
+      <span class="bent-num">006</span>
+      <div class="bent-main">
+        <span class="bent-name">52-Week Challenge</span>
+        <span class="ep-label">16 prototypes</span>
+      </div>
+      <span class="bent-desc">One Indonesia-focused app every week for a year. 16 app prototypes. Built, not shipped.</span>
       <div class="bent-tag-cell"><span class="bent-tag">Series · 2026</span><span class="entry-toggle" aria-hidden="true">+</span></div>
     </div>
     <div class="bent-expand"><div class="bent-expand-inner">
       <div class="bent-expand-body">
-        <p class="bent-expand-text">Building one Indonesia-focused app every week for a year. Each week is a full product: concept, design, code, and build — no carry-overs. The constraint is the point. 12 built, 0 shipped, focused on real Jakarta pain points. Some prototypes are live; none are released products. 40 more to go.</p>
+        <p class="bent-expand-text">Building one Indonesia-focused app every week for a year. Each week is a full product: concept, design, code, and build — no carry-overs. The constraint is the point. 16 app prototypes. Some have live demos; none are released products. The challenge is about learning by building.</p>
         <div class="bent-expand-tags">
           <span class="bent-expand-tag">Weekly</span>
           <span class="bent-expand-tag">Indonesia</span>
-          <span class="bent-expand-tag">12 built</span>
+          <span class="bent-expand-tag">16 prototypes</span>
         </div>
       </div>
     </div></div>
@@ -1039,30 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) closePanel(); });
 })();
 
-// ── STATUS SYNC (fetch /data/status.json, update progress bars) ───
-// data-pct values in the HTML are the fallback; the JSON always wins.
-(function(){
-  // Map status.json key → index of .bent in the built section
-  const KEY_ORDER = ['kura', 'wardrobify', 'radius', 'colokkan', 'challenge'];
-  const LABELS = { challenge: function(v){ return Math.round(v/100*52) + ' / 52'; } };
-
-  fetch('/data/status.json')
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data){
-      var bents = document.querySelectorAll('#built .bent');
-      bents.forEach(function(bent, i){
-        var key = KEY_ORDER[i];
-        if (!key || data[key] == null) return;
-        var pct = data[key];
-        var bar = bent.querySelector('.ep-fill');
-        if (bar) bar.dataset.pct = pct;
-        var label = bent.querySelector('.ep-label');
-        if (label) label.textContent = LABELS[key] ? LABELS[key](pct) : pct + '%';
-      });
-    })
-    .catch(function(){}); // silently fall back to hardcoded values
-})();
-
+// Project statuses are static, plain-language labels in the HTML.
 // ── EXPAND ROWS (Built + Media) ───────────────────────────────────
 (function(){
   document.querySelectorAll('.bent[role="button"],.ment[role="button"]').forEach(row => {
