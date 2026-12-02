@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Studies — NHADESIGN</title>
+<meta name="description" content="Five live projects by Nadhif Hirba: KURA, Radius, co.lok.kan, CLI Quote Museum, and the NHADESIGN portfolio. Real problems, built and online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --fg:#f5f2ed; --dim:#9a958d; --dim2:#6f6a63;
+  --line:#1c1c1c; --line2:#262626; --accent:#e84c30;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:clamp(22px,5vw,76px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#0a0a0a}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gutter);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;position:sticky;top:0;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);z-index:10}
+.brand{text-decoration:none;font-weight:500}
+.top-label{color:var(--dim)}
+.back{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent}
+.back:hover,.back:focus-visible{color:var(--fg);border-color:var(--accent)}
+.hero{padding:clamp(64px,10vw,140px) var(--gutter) clamp(40px,7vw,80px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(232,76,48,.13),transparent 55%);pointer-events:none}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+h1{font-size:clamp(46px,9vw,132px);line-height:.88;letter-spacing:-.065em;font-weight:900;margin:0;max-width:1050px}
+h1 em{font-style:normal;color:var(--dim);font-weight:300}
+.lede{max-width:620px;margin:36px 0 0;color:var(--dim);font-size:clamp(15px,1.5vw,18px);font-weight:300;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.hero-meta b{color:var(--dim);font-weight:400}
+.index{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.index a{padding:18px var(--gutter) 18px 0;margin-left:var(--gutter);border-right:1px solid var(--line);text-decoration:none;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.index a:last-child{border-right:0}
+.index a:hover,.index a:focus-visible{color:var(--accent)}
+.index span{display:block;color:var(--dim2);margin-bottom:7px}
+.case{padding:clamp(54px,8vw,110px) var(--gutter);border-bottom:1px solid var(--line)}
+.case-head{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:24px;align-items:start}
+.num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;padding-top:10px}
+h2{font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:0}
+.sub{color:var(--dim);font-size:15px;font-weight:300;line-height:1.5;margin:12px 0 0;max-width:620px}
+.status{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);border:1px solid var(--line2);border-radius:999px;padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(232,76,48,.12)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:30px 0 42px 114px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+.meta b{color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-left:114px}
+.grid section{background:var(--bg);padding:26px 24px 30px}
+h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 13px}
+.grid p{color:var(--dim);font-size:14px;font-weight:300;line-height:1.7;margin:0}
+.lesson{margin:26px 0 0 114px;max-width:760px;color:var(--dim);font-size:14px;font-weight:300;line-height:1.7}
+.lesson strong{color:var(--fg);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0 114px}
+.links a{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.links a:hover,.links a:focus-visible{color:var(--accent)}
+.end{padding:clamp(64px,9vw,120px) var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:end}
+.end h2{max-width:760px}
+.end p{color:var(--dim);font-size:14px;font-weight:300;line-height:1.6;margin:14px 0 0;max-width:480px}
+.end a{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:5px;white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px var(--gutter);border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+@media(max-width:900px){
+  .index{grid-template-columns:repeat(2,1fr)}
+  .index a:nth-child(2n){border-right:0}
+  .case-head{grid-template-columns:1fr auto;gap:14px}
+  .num{grid-column:1/-1;padding:0}
+  .status{grid-column:2;grid-row:2}
+  .sub{grid-column:1/-1}
+  .meta,.grid,.lesson,.links{margin-left:0}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .top-label{display:none}
+  .index{grid-template-columns:1fr}
+  .index a{border-right:0;margin-left:var(--gutter)}
+  .case-head{display:flex;flex-wrap:wrap}
+  .status{order:3}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../">NHA-DSGN</a>
+  <span class="top-label">Case Studies / 2026</span>
+  <a class="back" href="../">← Back to portfolio</a>
+</header>
+
+<main>
+<section class="hero">
+  <p class="kicker">Five live things</p>
+  <h1>Real problems.<br><em>Built, not shipped.</em></h1>
+  <p class="lede">Five projects that are online right now. Each one starts with a real annoyance, gets a small sharp build, and stops before it becomes a fake startup. The point is proof of judgment, not a logo wall.</p>
+  <div class="hero-meta">
+    <span><b>Role</b> Design + build</span>
+    <span><b>Base</b> Jakarta, Indonesia</span>
+    <span><b>Status</b> Live demos</span>
+  </div>
+</section>
+
+<nav class="index" aria-label="Case studies">
+  <a href="#kura"><span>01</span>KURA</a>
+  <a href="#radius"><span>02</span>Radius</a>
+  <a href="#colokkan"><span>03</span>co.lok.kan</a>
+  <a href="#cli"><span>04</span>CLI Museum</a>
+  <a href="#portfolio"><span>05</span>Portfolio</a>
+</nav>
+
+<article class="case" id="kura">
+  <div class="case-head">
+    <span class="num">01</span>
+    <div>
+      <h2>KURA</h2>
+      <p class="sub">A personal knowledge base for things you save and never read again. Bookmarks, notes, and links become one searchable place.</p>
+    </div>
+    <span class="status">Live demo · private data</span>
+  </div>
+  <div class="meta"><span><b>Role</b> Design, front end, product</span><span><b>Stack</b> Next.js, TypeScript, Supabase</span><span><b>Year</b> 2026</span></div>
+  <div class="grid">
+    <section><h3>Problem</h3><p>Saved links pile up across chats, browser tabs, and screenshots. Search is useless because the context is gone. I wanted one quiet place that remembers why I saved something.</p></section>
+    <section><h3>Build</h3><p>A local-first bookmark manager with clean capture, tags, and fast search. The interface stays out of the way. No feed, no streak, no guilt.</p></section>
+    <section><h3>Result</h3><p>A working product in private use, with a public demo. It is not a released product. The demo shows the core loop: save, sort, find.</p></section>
+  </div>
+  <p class="lesson"><strong>What I learned.</strong> A personal tool wins when it is boring in the right places. The hard part was not the database. It was deciding what not to build.</p>
+  <div class="links"><a href="https://bookmark-ai-ten.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a></div>
+</article>
+
+<article class="case" id="radius">
+  <div class="case-head">
+    <span class="num">02</span>
+    <div>
+      <h2>Radius</h2>
+      <p class="sub">Flight search that starts with a budget, not a destination. Put in your origin and see where you can actually go.</p>
+    </div>
+    <span class="status">Live demo</span>
+  </div>
+  <div class="meta"><span><b>Role</b> Design, front end</span><span><b>Stack</b> Vanilla JS, Tailwind, PWA</span><span><b>Year</b> 2026</span></div>
+  <div class="grid">
+    <section><h3>Problem</h3><p>Every flight site asks where you want to go. Most people start with a number: “I have Rp 2 million and a free weekend.” The search model is backwards.</p></section>
+    <section><h3>Build</h3><p>A map-first search with a Mad-Libs style input. Set the budget, pick the dates, and scan every reachable city. Installs as a PWA and works on a phone.</p></section>
+    <section><h3>Result</h3><p>Live at radiusfly.vercel.app. The search is a prototype, not a booking engine. It proves the interaction: budget first, destination second.</p></section>
+  </div>
+  <p class="lesson"><strong>What I learned.</strong> The best product idea often comes from flipping one input. A small change in the order of questions changes the whole experience.</p>
+  <div class="links">
+    <a href="https://radiusfly.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a>
+    <a href="https://github.com/nadhifhirba/radius-flight-app" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+
+<article class="case" id="colokkan">
+  <div class="case-head">
+    <span class="num">03</span>
+    <div>
+      <h2>co.lok.kan</h2>
+      <p class="sub">A neighbourhood cafe map for Jakarta. Find a place to sit, work, and plug in without opening five apps.</p>
+    </div>
+    <span class="status">Live demo</span>
+  </div>
+  <div class="meta"><span><b>Role</b> Design, front end</span><span><b>Stack</b> PWA, Netlify</span><span><b>Year</b> 2026</span></div>
+  <div class="grid">
+    <section><h3>Problem</h3><p>Cafe hunting in Jakarta is a group-chat sport. The useful facts are scattered: outlets, wifi, noise, seating, and whether the coffee is actually good.</p></section>
+    <section><h3>Build</h3><p>A mobile-first map with short, human notes. Filter by what matters for the next two hours: work, talk, or eat. No account required.</p></section>
+    <section><h3>Result</h3><p>Live at colokkan.netlify.app. A small, focused directory. It is a prototype with real places, not a complete city database.</p></section>
+  </div>
+  <p class="lesson"><strong>What I learned.</strong> Local products need local language. The copy does more work than the map. A plain sentence about the room beats ten filters.</p>
+  <div class="links">
+    <a href="https://colokkan.netlify.app" target="_blank" rel="noopener">Open live demo ↗</a>
+    <a href="https://github.com/nadhifhirba/colokkan-app" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+
+<article class="case" id="cli">
+  <div class="case-head">
+    <span class="num">04</span>
+    <div>
+      <h2>CLI Quote Museum</h2>
+      <p class="sub">A small museum for the strange, funny, and useful lines that coding sessions leave behind.</p>
+    </div>
+    <span class="status">Live demo</span>
+  </div>
+  <div class="meta"><span><b>Role</b> Design, front end</span><span><b>Stack</b> React, Vite, MCP</span><span><b>Year</b> 2026</span></div>
+  <div class="grid">
+    <section><h3>Problem</h3><p>Coding conversations contain good lines: a clean explanation, a hard-won fix, a joke at the right time. Then the session closes and the line is gone.</p></section>
+    <section><h3>Build</h3><p>A capture tool and a browsable collection. An MCP server pulls quotes in, and the site gives them a quiet room with tags and search.</p></section>
+    <section><h3>Result</h3><p>Live at cli-museum.vercel.app. A finished small tool, not a platform. It does one thing and it stays online.</p></section>
+  </div>
+  <p class="lesson"><strong>What I learned.</strong> A tiny tool can be a complete project. The constraint is the feature. One clear job beats a roadmap.</p>
+  <div class="links">
+    <a href="https://cli-museum.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a>
+    <a href="https://github.com/nadhifhirba/cli-museum" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+
+<article class="case" id="portfolio">
+  <div class="case-head">
+    <span class="num">05</span>
+    <div>
+      <h2>This portfolio</h2>
+      <p class="sub">One static page that joins the physical work, the live products, and the honest status of both.</p>
+    </div>
+    <span class="status">Live</span>
+  </div>
+  <div class="meta"><span><b>Role</b> Design, build, copy</span><span><b>Stack</b> Static HTML, Vercel</span><span><b>Year</b> 2026</span></div>
+  <div class="grid">
+    <section><h3>Problem</h3><p>The work was spread over 48 repos, old backups, and a dead domain. Visitors could not tell what was finished, what was a prototype, or what was real.</p></section>
+    <section><h3>Build</h3><p>A single dark page with selected work, live demos, and plain status labels. Six project cards, one case-study path, no fake metrics.</p></section>
+    <section><h3>Result</h3><p>Live at nhadesign.vercel.app. The page says “16 prototypes, built, not shipped” because that is true. It is a portfolio, not a launch party.</p></section>
+  </div>
+  <p class="lesson"><strong>What I learned.</strong> Editing is the design. The strongest move was deleting claims, not adding sections. The site got better when it stopped trying to look bigger than the work.</p>
+  <div class="links">
+    <a href="../" target="_blank" rel="noopener">Open portfolio ↗</a>
+    <a href="https://github.com/nadhifhirba/portfolio" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+
+<section class="end">
+  <div>
+    <h2>Five things.<br><em>All live.</em></h2>
+    <p>More work is coming. The 52-week challenge is next: sixteen prototypes, then sixteen real demos.</p>
+  </div>
+  <a href="mailto:nadhifhirba@gmail.com">nadhifhirba@gmail.com →</a>
+</section>
+</main>
+
+<footer><span>NHADesign · Nadhif Hirba</span><span>Jakarta, Indonesia · ©2026</span></footer>
+</body>
+</html>
