@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "npx serve . -p 3000",
+    "test": "node --test test/structure.test.js",
     "deploy": "vercel --prod",
     "preview": "vercel",
     "sync-status": "node scripts/sync-status.js",
