@@ -124,6 +124,11 @@ section,article{scroll-margin-top:64px}
 /* Images always visible in greyscale; hover reveals color */
 .wcard-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;filter:grayscale(100%) brightness(.65);transition:opacity .5s ease,filter .5s ease;z-index:0}
 .wcard:hover .wcard-bg{opacity:.9;filter:grayscale(0%) brightness(1)}
+.wcard-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(100%) brightness(.65);transition:opacity .5s ease,filter .5s ease;z-index:0;pointer-events:none}
+.wcard:hover .wcard-vid,.wcard:focus-visible .wcard-vid{opacity:.9;filter:grayscale(0%) brightness(1)}
+[data-signal] .wcard-vid{opacity:.5;filter:grayscale(40%) brightness(.9)}
+[data-signal] .wcard:hover .wcard-vid{opacity:1;filter:grayscale(0%) brightness(1)}
+.wcard:has(.wcard-vid)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.8));z-index:0;pointer-events:none}
 .wcard-num{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.1em;position:relative;z-index:1}
 /* wcard-idx: decorative outline numbers — color:transparent avoids contrast check */
 .wcard-idx{font-family:var(--sans);font-size:clamp(80px,10vw,130px);font-weight:900;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--border);position:absolute;bottom:72px;right:-8px;transition:-webkit-text-stroke-color .25s;z-index:0}
@@ -336,100 +341,114 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
   <div class="drag-hint" aria-hidden="true">← DRAG TO EXPLORE →</div>
   <div class="work-track" id="workTrack" role="list" tabindex="0" aria-label="Work projects, scroll horizontally">
 
-    <article class="wcard" data-project="fanfair" role="listitem" tabindex="0" aria-label="Project 001: Fanfair Brand Identity">
-      <div class="wcard-bg" data-bg="image-set(url(images/fanfair.webp) type('image/webp'),url(images/fanfair.jpg) type('image/jpeg'))" role="presentation"></div>
+    <article class="wcard" data-project="borabora" role="listitem" tabindex="0" aria-label="Project 001: BORABORA Spiced Rum">
+      <div class="wcard-bg" data-bg="image-set(url(images/borabora-spin.webp) type('image/webp'),url(images/borabora-spin.jpg) type('image/jpeg'))" role="presentation"></div>
+      <video class="wcard-vid" muted loop playsinline preload="none" poster="images/borabora-spin.jpg" aria-hidden="true">
+        <source src="images/borabora-spin.webm" type="video/webm">
+        <source src="images/borabora-spin.mp4" type="video/mp4">
+      </video>
       <span class="wcard-num">001</span>
       <div class="wcard-idx" aria-hidden="true">01</div>
+      <div class="wcard-body">
+        <div class="wcard-title">BORABORA Spiced Rum</div>
+        <div class="wcard-meta">BORABORA · 2026 · Packaging Design</div>
+      </div>
+    </article>
+
+    <article class="wcard" data-project="fanfair" role="listitem" tabindex="0" aria-label="Project 002: Fanfair Brand Identity">
+      <div class="wcard-bg" data-bg="image-set(url(images/fanfair.webp) type('image/webp'),url(images/fanfair.jpg) type('image/jpeg'))" role="presentation"></div>
+      <span class="wcard-num">002</span>
+      <div class="wcard-idx" aria-hidden="true">02</div>
       <div class="wcard-body">
         <div class="wcard-title">Fanfair Brand Identity</div>
         <div class="wcard-meta">Fanfair Cafe &amp; Bar · 2024 · Branding</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="firm" role="listitem" tabindex="0" aria-label="Project 002: FIRM Office Grand Prix">
+    <article class="wcard" data-project="firm" role="listitem" tabindex="0" aria-label="Project 003: FIRM Office Grand Prix">
       <div class="wcard-bg" data-bg="image-set(url(images/firm.webp) type('image/webp'),url(images/firm.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">002</span>
-      <div class="wcard-idx" aria-hidden="true">02</div>
+      <span class="wcard-num">003</span>
+      <div class="wcard-idx" aria-hidden="true">03</div>
       <div class="wcard-body">
         <div class="wcard-title">FIRM Office Grand Prix</div>
         <div class="wcard-meta">FIRM Office · 2024 · Event Design</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="luar" role="listitem" tabindex="0" aria-label="Project 003: LUAR at Jia's Curated">
+    <article class="wcard" data-project="luar" role="listitem" tabindex="0" aria-label="Project 004: LUAR at Jia's Curated">
       <div class="wcard-bg" data-bg="image-set(url(images/luar-v2.webp) type('image/webp'),url(images/luar-v2.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">003</span>
-      <div class="wcard-idx" aria-hidden="true">03</div>
+      <span class="wcard-num">004</span>
+      <div class="wcard-idx" aria-hidden="true">04</div>
       <div class="wcard-body">
         <div class="wcard-title">LUAR at Jia's Curated</div>
         <div class="wcard-meta">LUAR Living · 2024–2025 · Art Direction</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="ministry" role="listitem" tabindex="0" aria-label="Project 004: Ministry of Trade">
+    <article class="wcard" data-project="ministry" role="listitem" tabindex="0" aria-label="Project 005: Ministry of Trade">
       <div class="wcard-bg" data-bg="image-set(url(images/ministry-v2.webp) type('image/webp'),url(images/ministry-v2.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">004</span>
-      <div class="wcard-idx" aria-hidden="true">04</div>
+      <span class="wcard-num">005</span>
+      <div class="wcard-idx" aria-hidden="true">05</div>
       <div class="wcard-body">
         <div class="wcard-title">Ministry of Trade</div>
         <div class="wcard-meta">Kemendag · 2020 · Visual Identity</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="smb" role="listitem" tabindex="0" aria-label="Project 005: Sahabat Multi Bintang Foundation">
+    <article class="wcard" data-project="smb" role="listitem" tabindex="0" aria-label="Project 006: Sahabat Multi Bintang Foundation">
       <div class="wcard-bg" data-bg="image-set(url(images/smb-v2.webp) type('image/webp'),url(images/smb-v2.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">005</span>
-      <div class="wcard-idx" aria-hidden="true">05</div>
+      <span class="wcard-num">006</span>
+      <div class="wcard-idx" aria-hidden="true">06</div>
       <div class="wcard-body">
         <div class="wcard-title">Sahabat Multi Bintang Foundation</div>
         <div class="wcard-meta">Greater.Inc · 2025 · Brand System</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="natural-stone" role="listitem" tabindex="0" aria-label="Project 006: Natural Stone Room Situations">
+    <article class="wcard" data-project="natural-stone" role="listitem" tabindex="0" aria-label="Project 007: Natural Stone Room Situations">
       <div class="wcard-bg" data-bg="image-set(url(images/natural-stone-v2.webp) type('image/webp'),url(images/natural-stone-v2.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">006</span>
-      <div class="wcard-idx" aria-hidden="true">06</div>
+      <span class="wcard-num">007</span>
+      <div class="wcard-idx" aria-hidden="true">07</div>
       <div class="wcard-body">
         <div class="wcard-title">Natural Stone Room Situations</div>
         <div class="wcard-meta">Hamparan Stone · 2023 · 3D Visualization</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="apd" role="listitem" tabindex="0" aria-label="Project 007: APD Indonesia">
+    <article class="wcard" data-project="apd" role="listitem" tabindex="0" aria-label="Project 008: APD Indonesia">
       <div class="wcard-bg" data-bg="image-set(url(images/apd-v2.webp) type('image/webp'),url(images/apd-v2.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">007</span>
-      <div class="wcard-idx" aria-hidden="true">07</div>
+      <span class="wcard-num">008</span>
+      <div class="wcard-idx" aria-hidden="true">08</div>
       <div class="wcard-body">
         <div class="wcard-title">APD Indonesia</div>
         <div class="wcard-meta">APD Indonesia · 2022 · Branding</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="castle" role="listitem" tabindex="0" aria-label="Project 008: Animation Background Art">
+    <article class="wcard" data-project="castle" role="listitem" tabindex="0" aria-label="Project 009: Animation Background Art">
       <div class="wcard-bg" data-bg="image-set(url(images/castle.webp) type('image/webp'),url(images/castle.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">008</span>
-      <div class="wcard-idx" aria-hidden="true">08</div>
+      <span class="wcard-num">009</span>
+      <div class="wcard-idx" aria-hidden="true">09</div>
       <div class="wcard-body">
         <div class="wcard-title">Animation Background Art</div>
         <div class="wcard-meta">Castle Studio · 2022 · 2D Illustration</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="blood" role="listitem" tabindex="0" aria-label="Project 009: BLOOD — Hematogen Choco Bar">
+    <article class="wcard" data-project="blood" role="listitem" tabindex="0" aria-label="Project 010: BLOOD — Hematogen Choco Bar">
       <div class="wcard-bg" data-bg="image-set(url(images/blood.webp) type('image/webp'),url(images/blood.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">009</span>
-      <div class="wcard-idx" aria-hidden="true">09</div>
+      <span class="wcard-num">010</span>
+      <div class="wcard-idx" aria-hidden="true">10</div>
       <div class="wcard-body">
         <div class="wcard-title">BLOOD — Hematogen Choco Bar</div>
         <div class="wcard-meta">Concept Work · 2025 · Packaging Design</div>
       </div>
     </article>
 
-    <article class="wcard" data-project="jinten" role="listitem" tabindex="0" aria-label="Project 010: The Jinten Club">
+    <article class="wcard" data-project="jinten" role="listitem" tabindex="0" aria-label="Project 011: The Jinten Club">
       <div class="wcard-bg" data-bg="image-set(url(images/jinten-1.webp) type('image/webp'),url(images/jinten-1.jpg) type('image/jpeg'))" role="presentation"></div>
-      <span class="wcard-num">010</span>
-      <div class="wcard-idx" aria-hidden="true">10</div>
+      <span class="wcard-num">011</span>
+      <div class="wcard-idx" aria-hidden="true">11</div>
       <div class="wcard-body">
         <div class="wcard-title">The Jinten Club</div>
         <div class="wcard-meta">The Jinten Club · 2025 · 3D Visualization</div>
@@ -958,6 +977,21 @@ document.getElementById('modeBtn').addEventListener('click', () => {
   }, { rootMargin: '300px' }).observe(work);
 })();
 
+// ── WORK CARD VIDEO ──────────────────────────────────────────────
+// Reduced-motion users keep the poster frame instead of the loop.
+(function(){
+  const vids = document.querySelectorAll('.wcard-vid');
+  if (!vids.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) { vids.forEach(v => v.play().catch(() => {})); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(() => {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();
+
 // ── ANIMATED VERB ─────────────────────────────────────────────────
 (function(){
   const words = ['build','design','plan','make','ship','craft','create','imagine'];
@@ -1032,6 +1066,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ── WORK PANEL (Option B: below horizontal scroll) ───────────────
 (function(){
   const PROJECTS = {
+    borabora:{ title:'BORABORA Spiced Rum', meta:'BORABORA · 2026 · Packaging Design', desc:'The label for BORABORA Spiced Rum, from the first sketch to the bottle on the shelf. Front label, back label, neck band and the die-cut tags, plus the social campaign for the launch. 59,000+ bottles produced since September 2026. The turning bottle is a 3D render of the final pack.', tags:['Packaging','Label','Print','Social'] },
     fanfair:{ title:'Fanfair Brand Identity', meta:'Fanfair Café & Bar · 2024 · Branding', desc:'Full brand system for a new café and bar in Jakarta — logotype, color palette, menu hierarchy, collateral, and signage. The brief: approachable energy without tipping into generic.', tags:['Logo','Typography','Collateral','Signage'] },
     firm:{ title:'FIRM Office Grand Prix', meta:'FIRM Office · Oct 2024 · Event Design', desc:'Event identity for FIRM\'s F1-themed activation at IDD PIK2 — race-day data readouts and stage graphics for the Grand Prix experience.', tags:['Event Design','Print','Environmental'] },
     luar:{ title:'LUAR at Jia\'s Curated', meta:'LUAR Living · 2024–2025 · Art Direction', desc:'Art direction for LUAR\'s presence at Jia\'s Curated, an upscale Jakarta lifestyle market. Visual language, spatial arrangement references, and campaign assets for a high-end outdoor and indoor furniture brand.', tags:['Art Direction','Campaign','Spatial'] },
