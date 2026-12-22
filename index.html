@@ -137,6 +137,20 @@ section,article{scroll-margin-top:64px}
 .wcard-title{font-family:var(--sans);font-size:21px;font-weight:300;color:var(--text);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
 .wp-gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.wp-gal img{display:block;width:100%;height:auto;background:#000}.wp-pdf{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--text);text-decoration:underline}@media(max-width:760px){.wp-gal{grid-template-columns:1fr}}
 .wcard-logo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:26% 16% 38%;transition:opacity .5s ease;pointer-events:none}.wcard-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}.wcard:has(.wcard-logo) .wcard-body,.wcard:has(.wcard-logo) .wcard-num{z-index:2}.wcard-lt:not(:hover):not(:focus-visible):not(.wc-active) .wcard-title,.wcard-lt:not(:hover):not(:focus-visible):not(.wc-active) .wcard-meta,.wcard-lt:not(:hover):not(:focus-visible):not(.wc-active) .wcard-num{color:#1a1a1a}.wcard:hover .wcard-logo,.wcard:focus-visible .wcard-logo,.wcard.wc-active .wcard-logo{opacity:0}
+.wcard-reel{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s ease;z-index:0;pointer-events:none;background:#0d0d0d}
+.wcard-reel-in{display:flex;flex-direction:column;gap:6px;transform:translateY(0)}
+.wcard-reel-in img{display:block;width:100%;height:auto}
+.wcard:hover .wcard-reel,.wcard:focus-visible .wcard-reel,.wcard.wc-active .wcard-reel{opacity:1}
+.wcard:hover .wcard-reel-in,.wcard:focus-visible .wcard-reel-in{animation:reelpan var(--dur,8s) ease-in-out .4s infinite alternate}
+@keyframes reelpan{from{transform:translateY(0)}to{transform:translateY(var(--shift,0px))}}
+@media (prefers-reduced-motion:reduce){.wcard-reel-in{animation:none!important}}
+.wcard:has(.wcard-reel)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.85));z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.wcard:has(.wcard-reel):hover::after,.wcard:has(.wcard-reel):focus-visible::after,.wcard:has(.wcard-reel).wc-active::after{opacity:1}
+.wcard-idx{z-index:3;pointer-events:none}
+.wcard:has(.wcard-logo) .wcard-idx{-webkit-text-stroke-color:rgba(255,255,255,.55)}
+.wcard-lt:has(.wcard-logo):not(:hover):not(:focus-visible):not(.wc-active) .wcard-idx{-webkit-text-stroke-color:rgba(0,0,0,.35)}
+.wcard:has(.wcard-logo):hover .wcard-idx,.wcard:has(.wcard-logo):focus-visible .wcard-idx,.wcard:has(.wcard-logo).wc-active .wcard-idx{-webkit-text-stroke-color:rgba(255,255,255,.8)}
+.wcard .wcard-vid,[data-signal] .wcard .wcard-vid{opacity:1;filter:none}
 .wcard-meta{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
 
 /* ─── Built ─── */
@@ -345,7 +359,6 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
   <div class="work-track" id="workTrack" role="list" tabindex="0" aria-label="Work projects, scroll horizontally">
 
     <article class="wcard" data-project="borabora" role="listitem" tabindex="0" aria-label="Project 001: BORABORA bottle and label packaging">
-      <div class="wcard-bg" data-bg="image-set(url(images/borabora-spin.webp) type('image/webp'),url(images/borabora-spin.jpg) type('image/jpeg'))" role="presentation"></div>
       <video class="wcard-vid" muted loop playsinline preload="none" poster="images/borabora-spin.jpg" aria-hidden="true">
         <source src="images/borabora-spin.webm" type="video/webm">
         <source src="images/borabora-spin.mp4" type="video/mp4">
@@ -360,8 +373,8 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="fanfair" role="listitem" tabindex="0" aria-label="Project 002: Fanfair Brand Identity">
-      <div class="wcard-bg" data-bg="image-set(url(images/fanfair.webp) type('image/webp'),url(images/fanfair.jpg) type('image/jpeg'))" role="presentation"></div>
-      <div class="wcard-logo" style="background:#F2F3F5" aria-hidden="true"><img src="images/fanfair-logo.png" alt="" width="483" height="502"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="fanfair-r1,fanfair-r2,fanfair-r3"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-logo" style="background:#F2F3F5" aria-hidden="true"><img src="images/fanfair-logo.svg" alt="" width="393" height="331"></div>
       <span class="wcard-num">002</span>
       <div class="wcard-idx" aria-hidden="true">02</div>
       <div class="wcard-body">
@@ -370,9 +383,9 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
       </div>
     </article>
 
-    <article class="wcard wcard-lt" data-project="firm" role="listitem" tabindex="0" aria-label="Project 003: FIRM Office Grand Prix">
-      <div class="wcard-bg" data-bg="image-set(url(images/firm.webp) type('image/webp'),url(images/firm.jpg) type('image/jpeg'))" role="presentation"></div>
-      <div class="wcard-logo" style="background:#FFFFFF" aria-hidden="true"><img src="images/firm-logo.png" alt="" width="900" height="126"></div>
+    <article class="wcard" data-project="firm" role="listitem" tabindex="0" aria-label="Project 003: FIRM Office Grand Prix">
+      <div class="wcard-reel" aria-hidden="true" data-reel="firm-r1,firm-r2,firm-r3,firm-r4,firm-r5"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-logo" style="background:#2D4E8E" aria-hidden="true"><img src="images/firm-logo.png" alt="" width="876" height="828"></div>
       <span class="wcard-num">003</span>
       <div class="wcard-idx" aria-hidden="true">03</div>
       <div class="wcard-body">
@@ -382,7 +395,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="arcajawa" role="listitem" tabindex="0" aria-label="Project 004: Arca Jawa Flat-pack teak table cartons">
-      <div class="wcard-bg" data-bg="image-set(url(images/arcajawa-z1.webp) type('image/webp'),url(images/arcajawa-z1.jpg) type('image/jpeg'))" data-glam="arcajawa" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="arcajawa-z1,arcajawa-z2,arcajawa-z3,arcajawa-z4,arcajawa-z5" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#C5A273" aria-hidden="true"><img src="images/arcajawa-logo.svg" alt="" width="880" height="128"></div>
       <span class="wcard-num">004</span>
       <div class="wcard-idx" aria-hidden="true">04</div>
@@ -393,7 +406,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="kayuarang" role="listitem" tabindex="0" aria-label="Project 005: Kayu Arang Cold brew coffee cans">
-      <div class="wcard-bg" data-bg="image-set(url(images/kayuarang-z1.webp) type('image/webp'),url(images/kayuarang-z1.jpg) type('image/jpeg'))" data-glam="kayuarang" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="kayuarang-z1,kayuarang-z2,kayuarang-z3,kayuarang-z4" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#161616" aria-hidden="true"><img src="images/kayuarang-logo.svg" alt="" width="821" height="522"></div>
       <span class="wcard-num">005</span>
       <div class="wcard-idx" aria-hidden="true">05</div>
@@ -404,7 +417,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="kilau" role="listitem" tabindex="0" aria-label="Project 006: Kilau Day and night barrier serum">
-      <div class="wcard-bg" data-bg="image-set(url(images/kilau-z1.webp) type('image/webp'),url(images/kilau-z1.jpg) type('image/jpeg'))" data-glam="kilau" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="kilau-z1,kilau-z2,kilau-z3,kilau-z4" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#302A2A" aria-hidden="true"><img src="images/kilau-logo.svg" alt="" width="988" height="244"></div>
       <span class="wcard-num">006</span>
       <div class="wcard-idx" aria-hidden="true">06</div>
@@ -415,7 +428,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="saranginti" role="listitem" tabindex="0" aria-label="Project 007: Sarang Inti Resin perfume line">
-      <div class="wcard-bg" data-bg="image-set(url(images/saranginti-z1.webp) type('image/webp'),url(images/saranginti-z1.jpg) type('image/jpeg'))" data-glam="saranginti" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="saranginti-z1,saranginti-z2,saranginti-z3,saranginti-z4,saranginti-z5" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#263D34" aria-hidden="true"><img src="images/saranginti-logo.svg" alt="" width="906" height="396"></div>
       <span class="wcard-num">007</span>
       <div class="wcard-idx" aria-hidden="true">07</div>
@@ -426,7 +439,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="luar" role="listitem" tabindex="0" aria-label="Project 008: LUAR at Jia's Curated">
-      <div class="wcard-bg" data-bg="image-set(url(images/luar-v2.webp) type('image/webp'),url(images/luar-v2.jpg) type('image/jpeg'))" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="luar-r1,luar-r2,luar-r3,luar-r4"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#F7EC1F" aria-hidden="true"><img src="images/luar-logo.png" alt="" width="900" height="216"></div>
       <span class="wcard-num">008</span>
       <div class="wcard-idx" aria-hidden="true">08</div>
@@ -437,7 +450,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="ministry" role="listitem" tabindex="0" aria-label="Project 009: Ministry of Trade">
-      <div class="wcard-bg" data-bg="image-set(url(images/ministry-v2.webp) type('image/webp'),url(images/ministry-v2.jpg) type('image/jpeg'))" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="ministry-r1,ministry-r2,ministry-r3"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#FFFFFF" aria-hidden="true"><img src="images/ministry-logo.png" alt="" width="900" height="263"></div>
       <span class="wcard-num">009</span>
       <div class="wcard-idx" aria-hidden="true">09</div>
@@ -448,7 +461,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="smb" role="listitem" tabindex="0" aria-label="Project 010: Sahabat Multi Bintang Foundation">
-      <div class="wcard-bg" data-bg="image-set(url(images/smb-v2.webp) type('image/webp'),url(images/smb-v2.jpg) type('image/jpeg'))" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="smb-r1,smb-r2,smb-r3,smb-r4"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#000000" aria-hidden="true"><img src="images/smb-logo.png" alt="" width="900" height="609"></div>
       <span class="wcard-num">010</span>
       <div class="wcard-idx" aria-hidden="true">10</div>
@@ -459,7 +472,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="natural-stone" role="listitem" tabindex="0" aria-label="Project 011: Natural Stone Room Situations">
-      <div class="wcard-bg" data-bg="image-set(url(images/natural-stone-v2.webp) type('image/webp'),url(images/natural-stone-v2.jpg) type('image/jpeg'))" role="presentation"></div>
+      <div class="wcard-reel" aria-hidden="true" data-reel="natural-stone-r1"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#FFFFFF" aria-hidden="true"><img src="images/natural-stone-logo.png" alt="" width="729" height="900"></div>
       <span class="wcard-num">011</span>
       <div class="wcard-idx" aria-hidden="true">11</div>
@@ -1022,20 +1035,37 @@ const GLAM = {arcajawa:5, kayuarang:4, kilau:4, saranginti:5};
 // CSS backgrounds don't support loading="lazy". We store URLs in data-bg
 // and swap them in only when the work section enters the viewport.
 (function(){
-  document.querySelectorAll('[data-glam]').forEach(el => {
-    const s = el.dataset.glam, n = 1 + Math.floor(Math.random() * GLAM[s]);
-    el.dataset.bg = `image-set(url(images/${s}-z${n}.webp) type('image/webp'),url(images/${s}-z${n}.jpg) type('image/jpeg'))`;
+  const reelImgs = [];
+  document.querySelectorAll('[data-reel]').forEach(el => {
+    const names = el.dataset.reel.split(',');
+    if (el.hasAttribute('data-shuffle')) names.sort(() => Math.random() - .5);
+    const inner = el.firstElementChild;
+    names.forEach(n => {
+      const im = document.createElement('img');
+      im.alt = ''; im.decoding = 'async'; im.dataset.src = `images/${n}.jpg`;
+      inner.appendChild(im); reelImgs.push(im);
+    });
+    const card = el.closest('.wcard');
+    const start = () => {
+      const shift = inner.scrollHeight - el.clientHeight;
+      inner.style.setProperty('--shift', `${-Math.max(0, shift)}px`);
+      inner.style.setProperty('--dur', `${Math.max(4, shift / 45)}s`);
+    };
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('focus', start);
   });
   const bgs = document.querySelectorAll('[data-bg]');
-  if (!bgs.length || !('IntersectionObserver' in window)) {
-    bgs.forEach(el => { el.style.backgroundImage = el.dataset.bg; });
-    return;
-  }
-  const work = document.querySelector('.work');
-  new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
+  const load = () => {
     bgs.forEach(el => { el.style.backgroundImage = el.dataset.bg; delete el.dataset.bg; });
-  }, { rootMargin: '300px' }).observe(work);
+    reelImgs.forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+  };
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const work = document.querySelector('.work');
+  const io = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    load(); io.disconnect();
+  }, { rootMargin: '300px' });
+  io.observe(work);
 })();
 
 // ── WORK CARD VIDEO ──────────────────────────────────────────────
