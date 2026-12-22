@@ -143,12 +143,12 @@ section,article{scroll-margin-top:64px}
 .wcard-reel-in img{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
 .wcard:hover .wcard-reel,.wcard:focus-visible .wcard-reel,.wcard.wc-active .wcard-reel{opacity:1;visibility:visible;transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){.wcard-reel{scroll-behavior:auto}}
-.wcard-dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:4;opacity:0;transition:opacity .4s ease}
-.wcard:hover .wcard-dots,.wcard:focus-visible .wcard-dots,.wcard.wc-active .wcard-dots{opacity:1}
-.wcard-dots button{width:7px;height:7px;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.wcard-dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:4;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.wcard:hover .wcard-dots,.wcard:focus-visible .wcard-dots,.wcard.wc-active .wcard-dots{opacity:1;visibility:visible;transition:opacity .4s ease}
+.wcard-dots button{width:7px;height:7px;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:transparent;cursor:pointer;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .wcard-dots button.on{background:#fff}
 .wcard:has(.wcard-reel) .wcard-body,.wcard:has(.wcard-reel) .wcard-num{pointer-events:none}
-.wcard-dots button::before{content:'';position:absolute;margin:-6px}
+.wcard-dots button::before{content:'';position:absolute;inset:-4px}
 .wcard:has(.wcard-reel)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.85));z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .wcard:has(.wcard-reel):hover::after,.wcard:has(.wcard-reel):focus-visible::after,.wcard:has(.wcard-reel).wc-active::after{opacity:1}
 .wcard-idx{z-index:3;pointer-events:none}
@@ -378,7 +378,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="fanfair" role="listitem" tabindex="0" aria-label="Project 002: Fanfair Brand Identity">
-      <div class="wcard-reel" aria-hidden="true" data-reel="fanfair-c1,fanfair-c2,fanfair-c3"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="fanfair-c1,fanfair-c2,fanfair-c3"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#F2F3F5" aria-hidden="true"><img src="images/fanfair-logo.svg" alt="" width="393" height="331"></div>
       <span class="wcard-num">002</span>
       <div class="wcard-idx" aria-hidden="true">02</div>
@@ -389,7 +389,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="firm" role="listitem" tabindex="0" aria-label="Project 003: FIRM Office Grand Prix">
-      <div class="wcard-reel" aria-hidden="true" data-reel="firm-c1,firm-c2,firm-c3,firm-c4,firm-c5"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="firm-c1,firm-c2,firm-c3,firm-c4,firm-c5"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#2D4E8E" aria-hidden="true"><img src="images/firm-logo.png" alt="" width="876" height="828"></div>
       <span class="wcard-num">003</span>
       <div class="wcard-idx" aria-hidden="true">03</div>
@@ -400,7 +400,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="arcajawa" role="listitem" tabindex="0" aria-label="Project 004: Arca Jawa Flat-pack teak table cartons">
-      <div class="wcard-reel" aria-hidden="true" data-reel="arcajawa-c1,arcajawa-c2,arcajawa-c3,arcajawa-c4,arcajawa-c5,arcajawa-c6" data-shuffle><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="arcajawa-c1,arcajawa-c2,arcajawa-c3,arcajawa-c4,arcajawa-c5,arcajawa-c6" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#C5A273" aria-hidden="true"><img src="images/arcajawa-logo.svg" alt="" width="880" height="128"></div>
       <span class="wcard-num">004</span>
       <div class="wcard-idx" aria-hidden="true">04</div>
@@ -411,7 +411,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="kayuarang" role="listitem" tabindex="0" aria-label="Project 005: Kayu Arang Cold brew coffee cans">
-      <div class="wcard-reel" aria-hidden="true" data-reel="kayuarang-c1,kayuarang-c2,kayuarang-c3,kayuarang-c4,kayuarang-c5" data-shuffle><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="kayuarang-c1,kayuarang-c2,kayuarang-c3,kayuarang-c4,kayuarang-c5" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#161616" aria-hidden="true"><img src="images/kayuarang-logo.svg" alt="" width="821" height="522"></div>
       <span class="wcard-num">005</span>
       <div class="wcard-idx" aria-hidden="true">05</div>
@@ -422,7 +422,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="kilau" role="listitem" tabindex="0" aria-label="Project 006: Kilau Day and night barrier serum">
-      <div class="wcard-reel" aria-hidden="true" data-reel="kilau-c1,kilau-c2,kilau-c3,kilau-c4,kilau-c5,kilau-c6" data-shuffle><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="kilau-c1,kilau-c2,kilau-c3,kilau-c4,kilau-c5,kilau-c6" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#302A2A" aria-hidden="true"><img src="images/kilau-logo.svg" alt="" width="988" height="244"></div>
       <span class="wcard-num">006</span>
       <div class="wcard-idx" aria-hidden="true">06</div>
@@ -433,7 +433,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="saranginti" role="listitem" tabindex="0" aria-label="Project 007: Sarang Inti Resin perfume line">
-      <div class="wcard-reel" aria-hidden="true" data-reel="saranginti-c1,saranginti-c2,saranginti-c3,saranginti-c4,saranginti-c5,saranginti-c6" data-shuffle><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="saranginti-c1,saranginti-c2,saranginti-c3,saranginti-c4,saranginti-c5,saranginti-c6" data-shuffle><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#263D34" aria-hidden="true"><img src="images/saranginti-logo.svg" alt="" width="906" height="396"></div>
       <span class="wcard-num">007</span>
       <div class="wcard-idx" aria-hidden="true">07</div>
@@ -444,7 +444,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="luar" role="listitem" tabindex="0" aria-label="Project 008: LUAR at Jia's Curated">
-      <div class="wcard-reel" aria-hidden="true" data-reel="luar-c1,luar-c2,luar-c3,luar-c4"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="luar-c1,luar-c2,luar-c3,luar-c4"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#F7EC1F" aria-hidden="true"><img src="images/luar-logo.png" alt="" width="900" height="216"></div>
       <span class="wcard-num">008</span>
       <div class="wcard-idx" aria-hidden="true">08</div>
@@ -455,7 +455,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="ministry" role="listitem" tabindex="0" aria-label="Project 009: Ministry of Trade">
-      <div class="wcard-reel" aria-hidden="true" data-reel="ministry-c1,ministry-c2,ministry-c3"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="ministry-c1,ministry-c2,ministry-c3"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#FFFFFF" aria-hidden="true"><img src="images/ministry-logo.png" alt="" width="900" height="263"></div>
       <span class="wcard-num">009</span>
       <div class="wcard-idx" aria-hidden="true">09</div>
@@ -466,7 +466,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard" data-project="smb" role="listitem" tabindex="0" aria-label="Project 010: Sahabat Multi Bintang Foundation">
-      <div class="wcard-reel" aria-hidden="true" data-reel="smb-c1,smb-c2,smb-c3"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="smb-c1,smb-c2,smb-c3"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#000000" aria-hidden="true"><img src="images/smb-logo.png" alt="" width="900" height="609"></div>
       <span class="wcard-num">010</span>
       <div class="wcard-idx" aria-hidden="true">10</div>
@@ -477,7 +477,7 @@ footer{padding:18px var(--gutter);display:flex;justify-content:space-between;ali
     </article>
 
     <article class="wcard wcard-lt" data-project="natural-stone" role="listitem" tabindex="0" aria-label="Project 011: Natural Stone Room Situations">
-      <div class="wcard-reel" aria-hidden="true" data-reel="natural-stone-c1,natural-stone-c2,natural-stone-c3,natural-stone-c4"><div class="wcard-reel-in"></div></div>
+      <div class="wcard-reel" aria-hidden="true" tabindex="-1" data-reel="natural-stone-c1,natural-stone-c2,natural-stone-c3,natural-stone-c4"><div class="wcard-reel-in"></div></div>
       <div class="wcard-logo" style="background:#FFFFFF" aria-hidden="true"><img src="images/natural-stone-logo.png" alt="" width="729" height="900"></div>
       <span class="wcard-num">011</span>
       <div class="wcard-idx" aria-hidden="true">11</div>
@@ -1066,7 +1066,7 @@ const GLAM = {arcajawa:5, kayuarang:4, kilau:4, saranginti:5};
     };
     let lock = 0;
     el.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       const k = Math.round(el.scrollTop / el.clientHeight);
       const next = k + Math.sign(e.deltaY);
       if (next < 0 || next >= names.length) return;
